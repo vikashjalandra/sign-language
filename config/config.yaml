@@ -1,0 +1,114 @@
+# Sign Language Detection System Configuration
+
+# Data Configuration
+data:
+  raw_path: "data/raw"
+  processed_path: "data/processed"
+  splits_path: "data/splits"
+  image_size: [224, 224]
+  sequence_length: 30  # Number of frames for temporal models
+  train_split: 0.7
+  val_split: 0.15
+  test_split: 0.15
+  
+# Feature Extraction
+features:
+  use_mediapipe: true
+  hand_landmarks: 21  # MediaPipe hand landmarks
+  landmark_dimensions: 3  # x, y, z coordinates
+  normalize: true
+  augmentation:
+    rotation_range: 20
+    width_shift_range: 0.2
+    height_shift_range: 0.2
+    horizontal_flip: true
+    zoom_range: 0.2
+
+# Model Architectures
+models:
+  cnn:
+    filters: [32, 64, 128, 256]
+    kernel_size: [3, 3]
+    pool_size: [2, 2]
+    dropout: 0.5
+    dense_units: [512, 256]
+    
+  lstm:
+    units: [128, 64]
+    dropout: 0.3
+    recurrent_dropout: 0.2
+    bidirectional: true
+    
+  cnn_lstm:
+    cnn_filters: [32, 64, 128]
+    lstm_units: [128, 64]
+    dropout: 0.4
+    dense_units: [256, 128]
+
+# Training Configuration
+training:
+  batch_size: 32
+  epochs: 100
+  learning_rate: 0.001
+  optimizer: "adam"
+  loss: "categorical_crossentropy"
+  metrics: ["accuracy"]
+  early_stopping:
+    patience: 15
+    restore_best_weights: true
+  reduce_lr:
+    patience: 7
+    factor: 0.5
+    min_lr: 0.00001
+  checkpoint:
+    save_best_only: true
+    monitor: "val_accuracy"
+
+# Evaluation Configuration
+evaluation:
+  metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1_score
+  confusion_matrix: true
+  roc_curve: true
+  classification_report: true
+
+# Inference Configuration
+inference:
+  confidence_threshold: 0.7
+  camera_id: 0
+  fps: 30
+  display_landmarks: true
+  smoothing_window: 5  # Temporal smoothing
+
+# Paths
+paths:
+  models: "models"
+  results: "results"
+  logs: "results/logs"
+  plots: "results/plots"
+  metrics: "results/metrics"
+
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  tensorboard: true
+
+# Random Seed for Reproducibility
+seed: 42
+
+# Signs to Detect (customize based on your dataset)
+signs:
+  - "hello"
+  - "thank_you"
+  - "yes"
+  - "no"
+  - "please"
+  - "sorry"
+  - "help"
+  - "stop"
+  - "good"
+  - "bad"

@@ -1,0 +1,45 @@
+# Core ML and Deep Learning
+tensorflow>=2.20.0
+keras>=3.0.0
+scikit-learn>=1.5.0
+numpy>=1.26.0
+pandas>=2.2.0
+
+# Computer Vision
+opencv-python>=4.10.0
+# mediapipe - Install manually: pip install mediapipe --no-deps (Python 3.13 workaround)
+Pillow>=10.4.0
+
+# Data Visualization
+matplotlib>=3.9.0
+seaborn>=0.13.0
+plotly>=5.23.0
+
+# Progress and Logging
+tqdm>=4.66.0
+tensorboard>=2.20.0
+
+# Configuration
+pyyaml>=6.0.1
+python-dotenv>=1.0.0
+
+# Jupyter and Analysis
+jupyter>=1.1.0
+ipykernel>=6.29.0
+notebook>=7.2.0
+
+# Utilities
+scikit-image>=0.24.0
+imutils>=0.5.4
+h5py>=3.11.0
+
+# Testing
+pytest>=8.3.0
+pytest-cov>=5.0.0
+
+# Model Optimization (Optional)
+optuna>=4.0.0
+
+# Video Processing
+imageio>=2.35.0
+imageio-ffmpeg>=0.5.0
